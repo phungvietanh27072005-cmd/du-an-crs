@@ -4,10 +4,10 @@ import vn.edu.crs.course_service.dto.CourseDTO;
 import vn.edu.crs.course_service.service.CourseService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/courses")
@@ -15,11 +15,15 @@ import java.util.List;
 public class CourseController {
     private final CourseService courseService;
 
+    // ===== ĐÃ THAY ĐỔI: GET /courses hỗ trợ search + phân trang =====
     @GetMapping
-    public List<CourseDTO> getAll() {
-        return courseService.getAll();
+    public Page<CourseDTO> search(
+            @RequestParam(required = false) String keyword,
+            Pageable pageable) {
+        return courseService.search(keyword, pageable);
     }
 
+    // Các endpoint dưới đây GIỮ NGUYÊN
     @GetMapping("/{id}")
     public CourseDTO getById(@PathVariable Long id) {
         return courseService.getById(id);
