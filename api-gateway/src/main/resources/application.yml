@@ -44,13 +44,12 @@ spring:
           filters:
             - RewritePath=/api/registrations/(?<segment>.*), /registrations/${segment}
 
-  webflux:
-    cors:
-      cors-configurations:
-        '[/**]':
-          allowed-origins: "http://localhost:5173"
-          allowed-methods: "*"
-          allowed-headers: "*"
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: "http://localhost:5173"
+            allowed-methods: "*"
+            allowed-headers: "*"
 
 server:
   port: 8080
